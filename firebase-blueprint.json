@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Authenticated online player profile synced across devices.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Player display name" },
+        "avatarIndex": { "type": "integer", "description": "Avatar index 0..5" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "avatarIndex", "createdAt", "updatedAt"]
+    },
+    "mabarRoom": {
+      "title": "Online Mabar Room",
+      "description": "Cross-network multiplayer game room keyed by 6-character roomCode.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string", "description": "6-character room code" },
+        "hostUid": { "type": "string", "description": "Creator Firebase Auth UID" },
+        "gameId": { "type": "string", "description": "Game routeKey (chess, word_guess, uno, uno_flip, uno_no_mercy, draw_guess, poker)" },
+        "status": { "type": "string", "description": "waiting | playing | finished" },
+        "maxPlayers": { "type": "integer", "description": "Maximum allowed players (2..8)" },
+        "memberUids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of participant Firebase UIDs"
+        },
+        "players": {
+          "type": "array",
+          "items": { "type": "object" },
+          "description": "Participant display profiles and mic status"
+        },
+        "gameStateJson": { "type": "string", "description": "Serialized real-time game state JSON" },
+        "turnUid": { "type": "string", "description": "Current active player UID" },
+        "version": { "type": "integer", "description": "Monotonic state update counter" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "hostUid", "gameId", "status", "maxPlayers", "memberUids", "players", "gameStateJson", "turnUid", "version", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/userProfile" },
+      "description": "Per-user online profile document."
+    },
+    "/rooms/{roomCode}": {
+      "schema": { "$ref": "#/entities/mabarRoom" },
+      "description": "Cross-network multiplayer room supporting all 7 games including poker."
+    }
+  }
+}

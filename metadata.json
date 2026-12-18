@@ -1,0 +1,6 @@
+{
+  "name": "Flux Party",
+  "description": "Koleksi 6 game party bergaya Liquid Glass: Catur, Tebak Kata, UNO, UNO Flip, UNO No Mercy, dan Tebak Gambar dengan mode lokal, bot, dan sistem audio orisinal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
